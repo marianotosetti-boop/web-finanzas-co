@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import CompoundInterestCoCalculator from '../components/calculators/CompoundInterestCoCalculator';
+
+const examples = [
+  {
+    title: 'Capital inicial de $5.000.000 + $500.000 mensuales al 11% E.A. por 10 años',
+    scenario: 'Ahorrador constante que reinvierte todos sus rendimientos mensualmente sin retirar el capital.',
+    result: 'Aporta $65.000.000 de su bolsillo y alcanza más de $119.000.000 COP gracias al interés compuesto.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Por qué es tan importante la tasa E.A. en el interés compuesto?',
+    answer: 'La tasa Efectiva Anual refleja la reinversión automática de los intereses. Una diferencia de apenas 2 puntos porcentuales al año puede significar decenas de millones de pesos adicionales a 10 o 15 años.',
+  },
+  {
+    question: '¿Dónde puedo aplicar interés compuesto en Colombia?',
+    answer: 'En cuentas de ahorro de alto rendimiento, renovaciones automáticas de CDTs, Fondos de Inversión Colectiva (FICs) y fondos de pensiones voluntarias.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="interes-compuesto-co"
+  affiliateCategory="ahorro"
+  seoTitle="Calculadora de Interés Compuesto en Pesos Colombianos (COP)"
+  seoDescription="Simula el crecimiento de tus ahorros e inversiones en Colombia con aportes mensuales y rentabilidad Efectiva Anual (E.A.)."
+  h1="Calculadora de Interés Compuesto en Colombia"
+  shortDescription="Proyecta cuánto crecerá tu patrimonio en pesos colombianos combinando un capital inicial, aportes periódicos y reinversión de rendimientos."
+  canonicalPath="/calculadora-interes-compuesto-colombia"
+  formulaTitle="Fórmula de capitalización compuesta con aportes periódicos"
+  formulaExplanation="Cada mes el saldo acumulado más el nuevo aporte se capitaliza usando la tasa Mensual Vencida equivalente a la tasa E.A. seleccionada."
+  formulaExpression="Saldo_t = (Saldo_{t-1} + Aporte) × (1 + E.A.)^(1/12)"
+  examples={examples}
+  faqs={faqs}
+>
+  <CompoundInterestCoCalculator client:load />
+</CalculatorLayout>

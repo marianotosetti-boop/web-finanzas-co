@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="CDTs vs. Cuentas Rentables (Nu, Lulo, Pibank) en Colombia"
+  description="Comparativa práctica entre CDTs bancarios y cuentas de ahorro de alto rendimiento en Colombia: retención en la fuente, liquidez y seguro Fogafín."
+  canonicalPath="/guias/cdts-vs-cuentas-rentables-colombia"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Guía de Ahorro · Colombia</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      CDTs vs. Cuentas Rentables en Colombia: ¿dónde rinde más tu dinero?
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Con la llegada de cuentas de ahorro de alto rendimiento (como Nu, Lulo Bank o Pibank) compitiendo directamente con los CDTs tradicionales, muchos ahorradores se preguntan qué instrumento deja mayor ganancia neta en pesos colombianos.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Los CDTs pagan retención en la fuente del 4% sobre los intereses generados, mientras que las cuentas de ahorro tienen retención del 7%.',
+        'La cuenta rentable ofrece liquidez inmediata (24/7), ideal para tu fondo de emergencia.',
+        'El seguro de depósito Fogafín protege hasta $50.000.000 COP por titular en cada entidad vigilada por la SFC.',
+      ]}
+    />
+
+    <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">1. Retención en la fuente: 4% vs. 7%</h2>
+      <p>
+        Aunque una cuenta rentable anuncie un 12% E.A. y un CDT un 11% E.A., debes comparar el rendimiento neto después de retención en la fuente de la DIAN y tener en cuenta el 4x1000 al mover montos que superen las exenciones vigentes.
+      </p>
+
+      <AdSlot slotId="guia-mid" />
+
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">2. ¿Cuándo elegir CDT y cuándo Cuenta Rentable?</h2>
+      <p>
+        Si sabes con certeza que no necesitarás el capital en 6 o 12 meses y el Banco de la República empieza a bajar tasas, un CDT congela tu tasa E.A. hasta el vencimiento. En cambio, si buscas disponibilidad diaria sin penalidades, la cuenta rentable gana en flexibilidad.
+      </p>
+    </div>
+
+    <GuideCalculatorCta
+      title="Simula tu CDT vs. Cuenta Rentable con montos reales"
+      description="Ingresa tu monto en COP, el plazo en días y compara la ganancia neta exacta tras retención."
+      href="/calculadora-cdts-cuentas-rentables"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

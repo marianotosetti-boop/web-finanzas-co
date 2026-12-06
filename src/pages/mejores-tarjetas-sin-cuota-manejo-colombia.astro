@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AffiliateComparisonBlock from '../components/AffiliateComparisonBlock.astro';
+import RateAlertCard from '../components/RateAlertCard.astro';
+---
+<BaseLayout
+  title="Mejores Tarjetas sin Cuota de Manejo en Colombia | FocoFinanciero CO"
+  description="Cómo elegir tarjetas de crédito sin cuota de manejo en Colombia, qué revisar de la tasa E.A. y cómo maximizar cashback a 1 cuota."
+  canonicalPath="/mejores-tarjetas-sin-cuota-manejo-colombia"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-[#0D9488] text-xs font-bold uppercase tracking-wider mb-3">
+      Tarjetas de Crédito · Colombia
+    </span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mb-4">
+      Mejores tarjetas de crédito sin cuota de manejo en Colombia
+    </h1>
+    <p class="text-slate-600 mb-6 leading-relaxed">
+      Pagar $35.000 o $45.000 COP al mes en cuota de manejo equivale a más de $420.000 al año perdidos antes de recibir cualquier beneficio. Hoy existen tarjetas en Colombia con $0 cuota de manejo permanente o exoneración por uso mensual.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <h2 class="font-bold text-[#0B1528] text-sm">1. Cuota de manejo $0 real</h2>
+        <p class="text-xs text-slate-600 mt-1.5">Verifica si la exoneración es permanente o si exige un mínimo de compras mensuales.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <h2 class="font-bold text-[#0B1528] text-sm">2. Paga siempre a 1 cuota</h2>
+        <p class="text-xs text-slate-600 mt-1.5">Evita diferir compras para no pagar intereses cercanos a la tasa de usura de la SFC.</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5">
+        <h2 class="font-bold text-[#0B1528] text-sm">3. Revisa seguros y cashback</h2>
+        <p class="text-xs text-slate-600 mt-1.5">Suma el porcentaje de devolución sobre tus gastos recurrentes del hogar.</p>
+      </div>
+    </div>
+
+    <div class="mb-8">
+      <a
+        href="/comparador-tarjetas-sin-cuota-manejo"
+        class="inline-flex items-center px-6 py-3.5 rounded-xl bg-[#0D9488] hover:bg-teal-700 text-white font-bold text-sm transition-colors"
+      >
+        Calcular tu ahorro anual sin cuota de manejo →
+      </a>
+    </div>
+
+    <AffiliateComparisonBlock category="tarjetas" title="Comparativa de tarjetas en Colombia" />
+    <RateAlertCard />
+  </section>
+</BaseLayout>

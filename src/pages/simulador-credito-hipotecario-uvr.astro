@@ -1,0 +1,48 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import MortgageUvrCoCalculator from '../components/calculators/MortgageUvrCoCalculator';
+
+const examples = [
+  {
+    title: 'Vivienda de $280.000.000 con cuota inicial del 30% a 15 años',
+    scenario: 'Financiación de $196.000.000 COP comparando cuota fija en Pesos (11,5% E.A.) frente a UVR + 6,2% E.A. con inflación promedio del 5,5%.',
+    result: 'En Pesos la cuota es fija desde el mes 1 (~$2.228.000 sin seguros), mientras que en UVR arranca más baja (~$1.630.000) pero sube cada año con el IPC.',
+  },
+  {
+    title: 'Crédito VIS con cobertura a la tasa',
+    scenario: 'Al aplicar subsidio de cobertura VIS, tanto la tasa en Pesos como en UVR se reducen significativamente durante los primeros años.',
+    result: 'Disminuye la cuota mensual y el total de intereses pagados al banco.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué conviene más en Colombia: crédito hipotecario en Pesos o en UVR?',
+    answer: 'El crédito en Pesos ofrece cuota fija y tranquilidad si la inflación es volátil o supera el 5%-6%. La UVR tiene una cuota inicial más baja que facilita la aprobación, pero el saldo y la cuota crecen al ritmo del IPC.',
+  },
+  {
+    question: '¿Cómo se convierte la tasa E.A. a tasa mensual para calcular la cuota?',
+    answer: 'Se utiliza la equivalencia financiera: Tasa Mensual Vencida (M.V.) = (1 + Tasa E.A.)^(1/12) - 1.',
+  },
+  {
+    question: '¿La cuota calculada incluye seguros de vida e incendio/terremoto?',
+    answer: 'No. La simulación muestra la cuota pura de capital e intereses. Los bancos colombianos añaden adicionalmente el seguro de vida deudores y el seguro de incendio y terremoto.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="hipoteca-uvr-co"
+  affiliateCategory="hipoteca"
+  seoTitle="Simulador Crédito Hipotecario en Pesos vs. UVR Colombia"
+  seoDescription="Calcula la cuota mensual de tu vivienda en Colombia comparando crédito hipotecario en Pesos (cuota fija) vs. UVR con opción VIS."
+  h1="Simulador Crédito Hipotecario: Pesos vs. UVR"
+  shortDescription="Compara cuánto pagarás mensualmente y al final del plazo entre cuota fija en Pesos y crédito indexado a la UVR en Colombia."
+  canonicalPath="/simulador-credito-hipotecario-uvr"
+  formulaTitle="Fórmula de amortización francesa y conversión E.A. a M.V."
+  formulaExplanation="Los bancos en Colombia publican tasas Efectivas Anuales (E.A.). Primero se convierte a tasa Mensual Vencida (M.V.) y luego se aplica la fórmula estándar de cuota fija."
+  formulaExpression="Cuota = P × [MV × (1 + MV)^n] / [(1 + MV)^n − 1]"
+  examples={examples}
+  faqs={faqs}
+>
+  <MortgageUvrCoCalculator client:load />
+</CalculatorLayout>

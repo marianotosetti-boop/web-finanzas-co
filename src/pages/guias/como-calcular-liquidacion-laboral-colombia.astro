@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Cómo calcular tu liquidación laboral en Colombia paso a paso"
+  description="Fórmulas claras de cesantías, intereses a las cesantías (12%), prima de servicios y vacaciones proporcionales en Colombia."
+  canonicalPath="/guias/como-calcular-liquidacion-laboral-colombia"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Guía Laboral · Colombia</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Cómo calcular tu liquidación laboral en Colombia
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Al finalizar un contrato laboral a término fijo o indefinido (por renuncia o terminación), el empleador debe liquidar las prestaciones sociales pendientes conforme al Código Sustantivo del Trabajo.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Cesantías = (Salario + Auxilio de Transporte) × Días trabajados / 360.',
+        'Intereses a las cesantías = Cesantías × Días trabajados × 12% / 360.',
+        'Vacaciones = Salario base (sin auxilio de transporte) × Días trabajados / 720.',
+      ]}
+    />
+
+    <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">¿Cuándo entra el Auxilio de Transporte?</h2>
+      <p>
+        Si devengas hasta 2 SMMLV, el auxilio de transporte se suma obligatoriamente a la base de cesantías y prima de servicios, pero no se incluye en el cálculo de vacaciones ni en aportes a seguridad social.
+      </p>
+      <AdSlot slotId="guia-mid" />
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">Descuentos mensuales en nómina</h2>
+      <p>
+        Recuerda que de tu salario mensual se descuenta el 4% para Salud, 4% para Pensión y, si ganas 4 SMMLV o más, un porcentaje adicional para el Fondo de Solidaridad Pensional.
+      </p>
+    </div>
+
+    <GuideCalculatorCta
+      title="Calcula tu salario neto y liquidación en segundos"
+      description="Obtén el desglose exacto de cesantías, intereses, prima y vacaciones."
+      href="/calculadora-salario-neto-liquidacion"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

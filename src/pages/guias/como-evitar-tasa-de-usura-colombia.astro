@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Cómo evitar la tasa de usura en Colombia | FocoFinanciero CO"
+  description="Entiende qué es la tasa de usura certificada por la Superfinanciera y cómo evitar intereses altos en tarjetas de crédito y préstamos."
+  canonicalPath="/guias/como-evitar-tasa-de-usura-colombia"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Guía de Crédito · Colombia</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Cómo evitar la tasa de usura en Colombia y pagar menos intereses
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      La Superintendencia Financiera de Colombia (SFC) certifica mensualmente la tasa de usura, que representa el límite máximo de interés efectivo anual que una entidad puede cobrar en créditos de consumo y tarjetas de crédito.
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'Muchas tarjetas de crédito cobran una tasa cercana al tope de usura cuando difieres compras a cuotas.',
+        'Pagar a 1 cuota antes de la fecha límite evita el cobro de intereses corrientes.',
+        'Si ya tienes deudas caras, la compra de cartera permite bajar la tasa E.A. significativamente.',
+      ]}
+    />
+
+    <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">Cuidado con los avances en efectivo</h2>
+      <p>
+        En Colombia los avances con tarjeta de crédito suelen generar intereses desde el primer día incluso si pagas a 1 cuota, además de comisiones por retiro en cajero.
+      </p>
+      <AdSlot slotId="guia-mid" />
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">Usa compra de cartera a tu favor</h2>
+      <p>
+        Comparar ofertas de compra de cartera entre bancos tradicionales y digitales te permite consolidar saldos de tarjetas a una tasa E.A. mucho menor y con cuota fija predecible.
+      </p>
+    </div>
+
+    <GuideCalculatorCta
+      title="Simula tu ahorro con Compra de Cartera"
+      description="Compara tu tasa actual contra una nueva oferta de crédito."
+      href="/calculadora-credito-libre-inversion"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

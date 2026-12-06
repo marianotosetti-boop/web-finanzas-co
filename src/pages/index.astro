@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config/site.config';
+
+const calculators = [
+  {
+    title: 'CDTs y Cuentas Rentables',
+    desc: 'Compara tasas E.A., retención en la fuente (4% vs. 7%) y rendimiento real frente a la inflación.',
+    href: '/calculadora-cdts-cuentas-rentables',
+    tag: 'Ahorro e Inversión',
+  },
+  {
+    title: 'Hipoteca: Pesos vs. UVR',
+    desc: 'Simula tu cuota mensual en cuota fija en Pesos frente a UVR con opción de cobertura VIS.',
+    href: '/simulador-credito-hipotecario-uvr',
+    tag: 'Vivienda',
+  },
+  {
+    title: 'Salario Neto y Liquidación',
+    desc: 'Descuenta Salud (4%), Pensión (4%) y calcula cesantías, prima, intereses y vacaciones.',
+    href: '/calculadora-salario-neto-liquidacion',
+    tag: 'Nómina y Trabajo',
+  },
+  {
+    title: 'Libre Inversión y Compra Cartera',
+    desc: 'Convierte tasas E.A. a M.V. y descubre cuánto ahorras al trasladar tu deuda.',
+    href: '/calculadora-credito-libre-inversion',
+    tag: 'Créditos',
+  },
+  {
+    title: 'Tarjetas sin Cuota de Manejo',
+    desc: 'Mide el ahorro real anual entre $0 cuota de manejo y cashback pagando a 1 cuota.',
+    href: '/comparador-tarjetas-sin-cuota-manejo',
+    tag: 'Tarjetas',
+  },
+  {
+    title: 'Interés Compuesto Colombia',
+    desc: 'Proyecta tu patrimonio en COP con aportes mensuales y rentabilidad Efectiva Anual.',
+    href: '/calculadora-interes-compuesto-colombia',
+    tag: 'Largo Plazo',
+  },
+];
+
+const guides = [
+  {
+    title: 'CDTs vs. Cuentas Rentables (Nu, Lulo, Pibank)',
+    href: '/guias/cdts-vs-cuentas-rentables-colombia',
+    tag: 'Ahorro',
+  },
+  {
+    title: 'Crédito Hipotecario UVR vs. Pesos en Colombia',
+    href: '/guias/credito-uvr-vs-pesos-colombia',
+    tag: 'Vivienda',
+  },
+  {
+    title: 'Cómo calcular tu liquidación laboral paso a paso',
+    href: '/guias/como-calcular-liquidacion-laboral-colombia',
+    tag: 'Nómina',
+  },
+  {
+    title: 'Cómo evitar la tasa de usura en Colombia',
+    href: '/guias/como-evitar-tasa-de-usura-colombia',
+    tag: 'Crédito',
+  },
+];
+
+const scenarios = [
+  {
+    title: '¿Cuánto rinden $10 millones en CDT o cuenta rentable?',
+    href: '/cuanto-rinden-10-millones-cdt-nu-lulo',
+  },
+  {
+    title: 'Mejores tarjetas sin cuota de manejo en Colombia',
+    href: '/mejores-tarjetas-sin-cuota-manejo-colombia',
+  },
+  {
+    title: 'Guía rápida para calcular tu liquidación laboral',
+    href: '/como-calcular-liquidacion-laboral-colombia',
+  },
+];
+---
+<BaseLayout
+  title={siteConfig.defaultTitle}
+  description={siteConfig.defaultDescription}
+  canonicalPath="/"
+>
+  <section class="bg-[#0B1528] text-white hero-fintech-grid border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-xs font-bold uppercase tracking-wider mb-5">
+          <span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>
+          FocoFinanciero Colombia · COP
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+          Calculadoras financieras gratuitas para tomar mejores decisiones en Colombia
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">
+          Simula CDTs, cuentas de alto rendimiento, hipotecas en Pesos vs. UVR, salario neto, liquidación laboral y tarjetas sin cuota de manejo con reglas reales del mercado colombiano.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/calculadora-cdts-cuentas-rentables"
+            class="px-6 py-3.5 rounded-xl bg-[#0D9488] hover:bg-teal-500 text-white font-bold text-sm transition-colors shadow-lg"
+          >
+            Simular CDTs y Cuentas →
+          </a>
+          <a
+            href="/recomendador"
+            class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm transition-colors"
+          >
+            Diagnóstico en 30 seg
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-semibold text-slate-700">
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>Tasas en Efectivo Anual (E.A.)</div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>Retefuente 4% CDT / 7% Ahorros</div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#D97706]"></span>Referencias BanRep, SFC y Fogafín</div>
+      <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#0D9488]"></span>100% gratis y sin registro</div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B1528]">Calculadoras principales en COP</h2>
+        <p class="text-sm text-slate-600 mt-1">Resultados instantáneos, gráficos de desglose y exportación en PDF.</p>
+      </div>
+      <a href="/recomendador" class="text-sm font-bold text-[#0D9488] hover:underline shrink-0">
+        ¿No sabes cuál usar? →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {calculators.map((calc) => (
+        <a
+          href={calc.href}
+          class="group bg-white border border-slate-200 hover:border-[#0D9488] rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-md bg-teal-50 text-[#0D9488] text-[11px] font-bold uppercase tracking-wider mb-3">
+              {calc.tag}
+            </span>
+            <h3 class="text-lg font-extrabold text-[#0B1528] group-hover:text-[#0D9488] transition-colors">
+              {calc.title}
+            </h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">{calc.desc}</p>
+          </div>
+          <span class="mt-5 inline-flex items-center text-xs font-bold text-[#0D9488]">
+            Abrir simulador →
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-slate-50 border-y border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#0B1528]">Guías prácticas Colombia</h2>
+          <p class="text-sm text-slate-600 mt-1">Explicaciones claras sin letra pequeña.</p>
+        </div>
+        <a href="/guias" class="text-sm font-bold text-[#0D9488] hover:underline">Ver todas las guías →</a>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {guides.map((g) => (
+          <a href={g.href} class="bg-white border border-slate-200 hover:border-[#0D9488] rounded-xl p-5 transition-colors">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">{g.tag}</span>
+            <h3 class="text-sm font-bold text-[#0B1528] mt-1.5">{g.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <h2 class="text-xl font-extrabold text-[#0B1528] mb-5">Escenarios populares</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {scenarios.map((s) => (
+        <a href={s.href} class="p-4 rounded-xl border border-slate-200 hover:border-[#0D9488] bg-white text-sm font-semibold text-[#0B1528] flex items-center justify-between gap-3 transition-colors">
+          <span>{s.title}</span>
+          <span class="text-[#0D9488] font-bold shrink-0">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

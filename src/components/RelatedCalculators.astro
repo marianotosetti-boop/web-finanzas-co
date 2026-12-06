@@ -1,0 +1,34 @@
+---
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const allTools = [
+  { href: '/calculadora-cdts-cuentas-rentables', category: 'Ahorro', title: 'CDTs y Cuentas Rentables', desc: 'Tasa E.A. tras retefuente 4%/7% e inflación.' },
+  { href: '/simulador-credito-hipotecario-uvr', category: 'Hipoteca', title: 'Crédito Pesos vs. UVR', desc: 'Cuota fija en pesos frente a UVR y subsidio VIS.' },
+  { href: '/calculadora-salario-neto-liquidacion', category: 'Laboral', title: 'Salario y Liquidación', desc: 'Salud 4%, pensión 4%, cesantías, prima y vacaciones.' },
+  { href: '/calculadora-credito-libre-inversion', category: 'Crédito', title: 'Libre Inversión y Cartera', desc: 'Tasa E.A. vs. mes vencido y cuota total.' },
+  { href: '/comparador-tarjetas-sin-cuota-manejo', category: 'Tarjetas', title: 'Tarjetas Sin Cuota Manejo', desc: 'Ahorro anual en cuota fija y cashback.' },
+  { href: '/calculadora-interes-compuesto-colombia', category: 'Inversión', title: 'Interés Compuesto COP', desc: 'Proyección mensual en pesos colombianos.' },
+];
+
+const normalizedCurrent = currentPath.replace(/\/$/, '') || '/';
+const suggestions = allTools.filter((tool) => tool.href !== normalizedCurrent).slice(0, 3);
+---
+
+<section aria-labelledby="related-heading" class="no-print mt-12">
+  <h2 id="related-heading" class="text-lg font-bold text-[#0B1528]">Otras calculadoras para Colombia</h2>
+  <div class="mt-4 grid gap-4 sm:grid-cols-3">
+    {
+      suggestions.map((item) => (
+        <a href={item.href} class="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-teal-400 hover:shadow-md">
+          <span class="text-[11px] font-semibold tracking-wider text-teal-700 uppercase">{item.category}</span>
+          <h3 class="mt-1.5 text-sm font-bold text-[#0B1528] group-hover:text-teal-700">{item.title}</h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-500">{item.desc}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

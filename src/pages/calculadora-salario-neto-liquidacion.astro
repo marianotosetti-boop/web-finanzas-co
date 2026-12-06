@@ -1,0 +1,44 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import SalaryLiquidacionCoCalculator from '../components/calculators/SalaryLiquidacionCoCalculator';
+
+const examples = [
+  {
+    title: 'Salario bruto de $3.500.000 COP con 360 días laborados',
+    scenario: 'Trabajador con contrato laboral estándar sin auxilio de transporte (supera 2 SMMLV).',
+    result: 'Aporta 4% a Salud ($140.000) y 4% a Pensión ($140.000), recibiendo $3.220.000 netos mensuales y una liquidación base cercana a $7.000.000 por año completo.',
+  },
+  {
+    title: 'Salario de $2.000.000 COP con Auxilio de Transporte',
+    scenario: 'Al no superar 2 SMMLV, recibe auxilio de transporte que también suma a la base de prima y cesantías.',
+    result: 'Incrementa tanto el ingreso mensual neto como el valor total de las prestaciones sociales.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué descuentos obligatorios tiene un empleado en Colombia?',
+    answer: 'Todo trabajador dependiente aporta el 4% de su salario base a Salud y el 4% a Pensión. Quienes ganen 4 SMMLV o más aportan adicionalmente desde un 1% al Fondo de Solidaridad Pensional (FSP).',
+  },
+  {
+    question: '¿Qué incluye una liquidación laboral sin justa causa o por renuncia?',
+    answer: 'Incluye cesantías proporcionales, intereses a las cesantías (12% anual proporcional), prima de servicios proporcional del semestre y vacaciones no disfrutadas. En despido sin justa causa se suma indemnización.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="salario-liquidacion-co"
+  affiliateCategory="ahorro"
+  seoTitle="Calculadora de Salario Neto y Liquidación Laboral Colombia"
+  seoDescription="Calcula tu salario neto mensual tras Salud (4%), Pensión (4%) y Fondo de Solidaridad, además de cesantías, prima y vacaciones en Colombia."
+  h1="Calculadora de Salario Neto y Liquidación Laboral"
+  shortDescription="Estima cuánto te queda libre cada mes en nómina y calcula tus prestaciones sociales (cesantías, intereses, prima y vacaciones) según el Código Sustantivo del Trabajo."
+  canonicalPath="/calculadora-salario-neto-liquidacion"
+  formulaTitle="Fórmulas de nómina y prestaciones sociales en Colombia"
+  formulaExplanation="El salario neto descuenta 4% de Salud, 4% de Pensión y FSP si aplica, sumando Auxilio de Transporte hasta 2 SMMLV. Las cesantías equivalen a un mes por cada año laborado."
+  formulaExpression="Cesantías = (Salario + Aux. Transporte) × Días / 360"
+  examples={examples}
+  faqs={faqs}
+>
+  <SalaryLiquidacionCoCalculator client:load />
+</CalculatorLayout>

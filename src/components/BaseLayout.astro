@@ -1,0 +1,260 @@
+---
+import {
+  adsenseClientId,
+  affiliateDisclosure,
+  brandName,
+  countryCode,
+  legalEntity,
+  locale,
+  regulatoryDisclaimer,
+  siteConfig,
+} from '../config/site.config';
+import '../styles/global.css';
+import AdSlot from './AdSlot.astro';
+import BrandLogo from './BrandLogo.astro';
+import CookieBanner from './CookieBanner.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? siteConfig.siteUrl).toString();
+const ogImageUrl = new URL('/og-card.svg', Astro.site ?? siteConfig.siteUrl).toString();
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const navItems = [
+  { href: '/calculadora-cdts-cuentas-rentables', label: 'CDTs y Cuentas' },
+  { href: '/simulador-credito-hipotecario-uvr', label: 'Hipoteca UVR' },
+  { href: '/calculadora-salario-neto-liquidacion', label: 'Salario / Liquidación' },
+  { href: '/calculadora-credito-libre-inversion', label: 'Libre Inversión' },
+  { href: '/comparador-tarjetas-sin-cuota-manejo', label: 'Tarjetas' },
+  { href: '/calculadora-interes-compuesto-colombia', label: 'Compuesto' },
+];
+
+const isNavActive = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={brandName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    {
+      adsenseClientId && adsenseClientId.trim().startsWith('ca-pub-') && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClientId}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+
+    {
+      jsonLdList.map((schema) => (
+        <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
+  </head>
+  <body class="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0B1528]">
+    <header class="site-header sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 text-[#0B1528] backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a href="/" class="shrink-0 transition-opacity hover:opacity-90" aria-label="FocoFinanciero Colombia - Inicio">
+          <BrandLogo variant="light" size="md" />
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden items-center gap-0.5 text-[13px] font-medium lg:flex">
+          {
+            navItems.map((item) => (
+              <a
+                href={item.href}
+                aria-current={isNavActive(item.href) ? 'page' : undefined}
+                class={`rounded-lg px-2.5 py-1.5 transition ${
+                  isNavActive(item.href)
+                    ? 'bg-teal-50 font-semibold text-teal-800'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B1528]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            href="/recomendador"
+            aria-current={isNavActive('/recomendador') ? 'page' : undefined}
+            class={`ml-1 rounded-lg px-2.5 py-1.5 font-semibold ring-1 transition ${
+              isNavActive('/recomendador')
+                ? 'bg-[#0B1528] text-white ring-[#0B1528]'
+                : 'bg-slate-900/5 text-[#0B1528] ring-slate-300 hover:bg-slate-100'
+            }`}
+          >
+            Recomendador
+          </a>
+          <a
+            href="/guias"
+            aria-current={isNavActive('/guias') ? 'page' : undefined}
+            class={`ml-1 rounded-lg px-2.5 py-1.5 font-semibold ring-1 transition ${
+              isNavActive('/guias')
+                ? 'bg-teal-600 text-white ring-teal-600'
+                : 'bg-teal-50 text-teal-800 ring-teal-200 hover:bg-teal-100'
+            }`}
+          >
+            Guías
+          </a>
+        </nav>
+
+        <details class="relative lg:hidden">
+          <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1528] shadow-xs transition hover:bg-slate-50">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            Menú
+          </summary>
+          <nav
+            aria-label="Navegación móvil"
+            class="absolute right-0 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+          >
+            <div class="grid gap-0.5">
+              {
+                navItems.map((item) => (
+                  <a
+                    href={item.href}
+                    aria-current={isNavActive(item.href) ? 'page' : undefined}
+                    class={`rounded-lg px-3 py-2 text-sm transition ${
+                      isNavActive(item.href)
+                        ? 'bg-teal-50 font-semibold text-teal-800'
+                        : 'text-slate-700 hover:bg-slate-100 hover:text-[#0B1528]'
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ))
+              }
+              <div class="my-1 border-t border-slate-100"></div>
+              <a href="/recomendador" class="rounded-lg bg-[#0B1528] px-3 py-2 text-sm font-semibold text-white hover:bg-teal-700">
+                Recomendador Financiero
+              </a>
+              <a href="/guias" class="rounded-lg bg-teal-50 px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-100">
+                Guías Financieras Colombia
+              </a>
+              <a href="/sobre-nosotros" class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-[#0B1528]">
+                Sobre Nosotros
+              </a>
+            </div>
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer mt-16 border-t border-slate-800 bg-[#0B1528] text-slate-300">
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <a href="/" class="inline-block" aria-label="FocoFinanciero Colombia">
+              <BrandLogo variant="dark" size="md" />
+            </a>
+            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+              Plataforma independiente de simuladores financieros en pesos colombianos ({countryCode}).
+              Cálculos privados en tu navegador, adaptados a la normativa de Colombia.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold tracking-wider text-white uppercase">Calculadoras CO</h3>
+            <ul class="mt-3 space-y-2 text-xs">
+              <li><a href="/calculadora-cdts-cuentas-rentables" class="text-slate-400 transition hover:text-amber-300">CDTs y Cuentas Rentables</a></li>
+              <li><a href="/simulador-credito-hipotecario-uvr" class="text-slate-400 transition hover:text-amber-300">Hipoteca Pesos vs. UVR</a></li>
+              <li><a href="/calculadora-salario-neto-liquidacion" class="text-slate-400 transition hover:text-amber-300">Salario Neto y Liquidación</a></li>
+              <li><a href="/calculadora-credito-libre-inversion" class="text-slate-400 transition hover:text-amber-300">Libre Inversión y Cartera</a></li>
+              <li><a href="/comparador-tarjetas-sin-cuota-manejo" class="text-slate-400 transition hover:text-amber-300">Tarjetas Sin Cuota de Manejo</a></li>
+              <li><a href="/calculadora-interes-compuesto-colombia" class="text-slate-400 transition hover:text-amber-300">Interés Compuesto COP</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold tracking-wider text-white uppercase">Guías y Comparativas</h3>
+            <ul class="mt-3 space-y-2 text-xs">
+              <li><a href="/recomendador" class="text-slate-400 transition hover:text-amber-300">Recomendador Financiero</a></li>
+              <li><a href="/guias" class="text-slate-400 transition hover:text-amber-300">Todas las Guías Colombia</a></li>
+              <li><a href="/cuanto-rinden-10-millones-cdt-nu-lulo" class="text-slate-400 transition hover:text-amber-300">Cuánto rinden $10M en CDT y Cuentas</a></li>
+              <li><a href="/mejores-tarjetas-sin-cuota-manejo-colombia" class="text-slate-400 transition hover:text-amber-300">Tarjetas sin cuota de manejo 2026</a></li>
+              <li><a href="/como-calcular-liquidacion-laboral-colombia" class="text-slate-400 transition hover:text-amber-300">Calcular liquidación laboral COP</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold tracking-wider text-white uppercase">Transparencia y Legal</h3>
+            <ul class="mt-3 space-y-2 text-xs">
+              <li><a href="/sobre-nosotros" class="text-slate-400 transition hover:text-amber-300">Sobre Nosotros</a></li>
+              <li><a href="/aviso-legal" class="text-slate-400 transition hover:text-amber-300">Aviso Legal</a></li>
+              <li><a href="/politica-privacidad" class="text-slate-400 transition hover:text-amber-300">Política de Privacidad</a></li>
+              <li><a href="/divulgacion-afiliados" class="text-slate-400 transition hover:text-amber-300">Divulgación de Afiliados</a></li>
+              <li><a href="/politica-cookies" class="text-slate-400 transition hover:text-amber-300">Política de Cookies</a></li>
+              <li><a href="/contacto" class="text-slate-400 transition hover:text-amber-300">Contacto</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <AdSlot slotId="footer-ad" />
+
+        <div class="mt-10 space-y-2 border-t border-slate-800/80 pt-6 text-[11px] leading-relaxed text-slate-400">
+          <p>{regulatoryDisclaimer}</p>
+          <p>{affiliateDisclosure}</p>
+          <p class="pt-2 text-slate-500">
+            © {new Date().getFullYear()} {legalEntity}. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <CookieBanner />
+  </body>
+</html>

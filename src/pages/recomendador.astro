@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FinancialAdvisorQuiz from '../components/FinancialAdvisorQuiz';
+import RateAlertCard from '../components/RateAlertCard.astro';
+---
+<BaseLayout
+  title="Recomendador Financiero Colombia | FocoFinanciero CO"
+  description="Responde 4 preguntas rápidas y descubre qué calculadora o producto financiero en Colombia (CDT, cuenta rentable, UVR, tarjeta o libre inversión) se adapta a tu perfil."
+  canonicalPath="/recomendador"
+>
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+      <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-[#0D9488] text-xs font-bold uppercase tracking-wider mb-3">
+        Diagnóstico interactivo gratuito
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] tracking-tight">
+        ¿Qué herramienta financiera necesitas hoy en Colombia?
+      </h1>
+      <p class="text-slate-600 mt-2 text-base">
+        En menos de 30 segundos te guiamos hacia la simulación y estrategia adecuada para tu monto en pesos colombianos.
+      </p>
+    </div>
+
+    <FinancialAdvisorQuiz client:load />
+
+    <RateAlertCard />
+  </section>
+</BaseLayout>

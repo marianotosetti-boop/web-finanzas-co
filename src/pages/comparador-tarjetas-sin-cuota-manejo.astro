@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import CreditCardsCoCalculator from '../components/calculators/CreditCardsCoCalculator';
+
+const examples = [
+  {
+    title: 'Gasto mensual de $2.500.000 con tarjeta sin cuota de manejo y 1,5% cashback',
+    scenario: 'Usuario que concentra mercado, gasolina y suscripciones en una tarjeta sin cuota de manejo y paga todo a 1 cuota.',
+    result: 'Ahorra $420.000 de cuota de manejo más $450.000 de cashback: $870.000 COP de beneficio neto al año.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿En Colombia las tarjetas cobran intereses si pago a 1 cuota?',
+    answer: 'La mayoría de tarjetas de crédito en Colombia no cobran intereses corrientes en compras nacionales pagadas a 1 cuota antes de la fecha límite de pago (verifica avances en efectivo, que sí suelen causar interés desde el día 1).',
+  },
+  {
+    question: '¿Cómo evitar la cuota de manejo en Colombia?',
+    answer: 'Puedes elegir tarjetas digitales o de neobancos con $0 cuota de manejo permanente, o tarjetas tradicionales que exoneran la cuota cumpliendo un mínimo de transacciones al mes.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="tarjetas-co"
+  affiliateCategory="tarjetas"
+  seoTitle="Comparador de Tarjetas sin Cuota de Manejo y Cashback Colombia"
+  seoDescription="Calcula cuánto ahorras al año eligiendo una tarjeta de crédito sin cuota de manejo y con cashback real en Colombia."
+  h1="Comparador de Tarjetas sin Cuota de Manejo"
+  shortDescription="Mide el beneficio anual real de usar tarjetas sin cuota de manejo y con devolución en efectivo pagando siempre a una cuota."
+  canonicalPath="/comparador-tarjetas-sin-cuota-manejo"
+  formulaTitle="Cálculo de beneficio neto anual de tarjeta"
+  formulaExplanation="Sumamos el ahorro fijo por no pagar cuota de manejo mensual más el retorno porcentual aplicado sobre el gasto anual facturado."
+  formulaExpression="Beneficio Anual = (Gasto Mensual × 12 × %Cashback) + Cuota de Manejo Evitada"
+  examples={examples}
+  faqs={faqs}
+>
+  <CreditCardsCoCalculator client:load />
+</CalculatorLayout>

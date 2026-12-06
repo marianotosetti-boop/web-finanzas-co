@@ -1,0 +1,39 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import LibreInversionCoCalculator from '../components/calculators/LibreInversionCoCalculator';
+
+const examples = [
+  {
+    title: 'Crédito de $20.000.000 a 36 meses al 24,5% E.A. vs. Compra de Cartera al 16,5% E.A.',
+    scenario: 'Un deudor traslada su saldo de libre inversión a otro banco con menor tasa Efectiva Anual.',
+    result: 'La cuota baja de ~$768.000 a ~$697.000 al mes, ahorrando más de $2.500.000 COP en intereses totales.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Qué es la tasa de usura en Colombia y cómo se relaciona con el libre inversión?',
+    answer: 'La tasa de usura es el límite máximo de interés que la Superintendencia Financiera de Colombia permite cobrar en créditos de consumo y tarjetas. Nunca aceptes un crédito por encima de ese tope.',
+  },
+  {
+    question: '¿Cuándo conviene hacer una compra de cartera?',
+    answer: 'Conviene cuando la nueva tasa E.A. es al menos 3 o 4 puntos inferior a la actual, no te cobran penalidad por prepago (en créditos de consumo en Colombia no hay sanción por pago anticipado) y mantienes o reduces el plazo.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="libre-inversion-co"
+  affiliateCategory="credito"
+  seoTitle="Calculadora Crédito Libre Inversión y Compra de Cartera Colombia"
+  seoDescription="Calcula tu cuota mensual en pesos colombianos, convierte tasas E.A. a M.V. y descubre cuánto ahorras con una compra de cartera."
+  h1="Calculadora de Libre Inversión y Compra de Cartera"
+  shortDescription="Simula la cuota mensual de tu préstamo personal y compara cuánto dinero ahorras si unificas o trasladas tu deuda a una tasa menor."
+  canonicalPath="/calculadora-credito-libre-inversion"
+  formulaTitle="Conversión de tasa Efectiva Anual (E.A.) a Mes Vencido (M.V.)"
+  formulaExplanation="Para hallar la cuota mensual exacta a partir de una tasa E.A., se extrae la raíz doceava antes de aplicar la anualidad de amortización."
+  formulaExpression="MV = (1 + E.A.)^(1/12) − 1"
+  examples={examples}
+  faqs={faqs}
+>
+  <LibreInversionCoCalculator client:load />
+</CalculatorLayout>

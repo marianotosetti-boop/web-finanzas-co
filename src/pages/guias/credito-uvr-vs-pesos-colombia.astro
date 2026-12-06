@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
+import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
+import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RateAlertCard from '../../components/RateAlertCard.astro';
+import AdSlot from '../../components/AdSlot.astro';
+---
+<BaseLayout
+  title="Crédito Hipotecario UVR vs. Pesos en Colombia: Guía Completa"
+  description="Aprende las diferencias entre financiar vivienda en cuota fija en Pesos o en UVR en Colombia y cómo influye la inflación."
+  canonicalPath="/guias/credito-uvr-vs-pesos-colombia"
+>
+  <GuideReadingProgress />
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <span class="text-xs font-bold uppercase tracking-wider text-[#0D9488]">Guía de Vivienda · Colombia</span>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-[#0B1528] mt-2 mb-4">
+      Crédito Hipotecario en UVR vs. Pesos: ¿cuál te conviene más?
+    </h1>
+    <p class="text-slate-600 text-base leading-relaxed">
+      Al solicitar un crédito de vivienda o leasing habitacional en Colombia, los bancos suelen ofrecer dos sistemas de amortización: cuota fija en Pesos o cuotas en Unidad de Valor Real (UVR).
+    </p>
+
+    <GuideKeyTakeaways
+      items={[
+        'En Pesos la cuota de capital e intereses es fija durante todo el crédito, protegiéndote si sube la inflación.',
+        'En UVR la primera cuota suele ser más baja (facilita cumplir la relación cuota/ingreso del 30%), pero el saldo se reajusta diariamente con el IPC.',
+        'Siempre puedes hacer abonos extraordinarios a capital para reducir el plazo sin penalidad por prepago.',
+      ]}
+    />
+
+    <div class="space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">El efecto del IPC en la UVR</h2>
+      <p>
+        Cuando el IPC anual supera el 6%, la deuda en UVR puede crecer más rápido de lo que amortizas durante los primeros años. Por eso, si tu presupuesto permite pagar la cuota fija en Pesos, sueles obtener mayor previsibilidad a 15 o 20 años.
+      </p>
+      <AdSlot slotId="guia-mid" />
+      <h2 class="text-xl font-extrabold text-[#0B1528] pt-4">¿Y si tengo subsidio VIS?</h2>
+      <p>
+        Las coberturas a la tasa para vivienda VIS reducen varios puntos porcentuales durante los primeros 7 años, aliviando el flujo de caja inicial tanto en Pesos como en UVR.
+      </p>
+    </div>
+
+    <GuideCalculatorCta
+      title="Compara tu cuota mensual en Pesos vs. UVR"
+      description="Simula el valor de tu vivienda, cuota inicial y plazo en años."
+      href="/simulador-credito-hipotecario-uvr"
+    />
+
+    <AdSlot slotId="guia-bottom" />
+    <RateAlertCard />
+  </article>
+</BaseLayout>

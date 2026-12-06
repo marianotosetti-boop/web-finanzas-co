@@ -1,0 +1,6 @@
+id,name,category,headline,numericRate,badge,bullet1,bullet2,bullet3,baseUrl,active,priority,estado
+cuentas-rentables-co,"Cuentas Rentables Digitales (Fogafín)",ahorro,"Liquidez 24/7 y rendimiento competitivo en pesos colombianos.",12.0,"Próximamente","$0 cuota de manejo.","Seguro Fogafín hasta $50M COP.","Transferencias gratis.",#,false,1,proximamente
+cdts-digitales-co,"CDTs Digitales a Plazo Fijo",ahorro,"Rentabilidad fija E.A. garantizada de 90 a 360 días.",10.5,"Próximamente","Vigilado por la SFC.","Retefuente 4% sobre rendimientos.","Cobertura Fogafín.",#,false,2,proximamente
+tarjetas-sin-cuota-co,"Tarjetas Sin Cuota de Manejo",tarjetas,"Ahorra en costos fijos mensuales y obtén cashback real.",2.0,"Próximamente","$0 cuota de manejo.","Control por app.","Compras a 1 cuota sin interés.",#,false,3,proximamente
+hipoteca-pesos-co,"Crédito Hipotecario en Pesos Fija",hipoteca,"Cuota constante en COP sin exposición al IPC ni UVR.",12.0,"Próximamente","Tasa fija E.A.","Apto vivienda VIS y No VIS.","Sin penalidad por abono a capital.",#,false,4,proximamente
+libre-inversion-co,"Compra de Cartera y Libre Inversión",credito,"Unifica deudas caras bajando tu tasa efectiva anual.",17.5,"Próximamente","Debajo de tasa de usura SFC.","Cuota fija mensual.","Estudio digital.",#,false,5,proximamente

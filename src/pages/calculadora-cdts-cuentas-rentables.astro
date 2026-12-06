@@ -1,0 +1,48 @@
+---
+import CalculatorLayout from '../layouts/CalculatorLayout.astro';
+import CdtsCuentasCoCalculator from '../components/calculators/CdtsCuentasCoCalculator';
+
+const examples = [
+  {
+    title: 'CDT $10.000.000 a 180 días al 10,5% E.A.',
+    scenario: 'Un inversionista deposita $10 millones en un CDT bancario a 6 meses con retención en la fuente del 4% sobre rendimientos.',
+    result: 'Ganancia neta aproximada de $491.370 COP tras retención, superando a una cuenta tradicional sin rendimiento.',
+  },
+  {
+    title: 'Cuenta Rentable al 12,0% E.A. vs. CDT al 10,5% E.A.',
+    scenario: 'A pesar de que la cuenta de ahorros tiene retención en la fuente del 7% sobre rendimientos, su mayor tasa E.A. y liquidez diaria compensan la diferencia.',
+    result: 'La cuenta rentable entrega cerca de $542.600 COP netos en 180 días con disponibilidad inmediata.',
+  },
+];
+
+const faqs = [
+  {
+    question: '¿Cuál es la retención en la fuente para CDTs y cuentas de ahorro en Colombia?',
+    answer: 'Por regla general en Colombia, los rendimientos financieros de un CDT tienen una retención en la fuente del 4%, mientras que en cuentas de ahorro la retención estándar es del 7% sobre los intereses generados.',
+  },
+  {
+    question: '¿Hasta cuánto cubre el seguro de depósito Fogafín?',
+    answer: 'El seguro de depósito de Fogafín protege hasta $50.000.000 COP por persona en cada entidad financiera vigilada por la Superintendencia Financiera de Colombia.',
+  },
+  {
+    question: '¿Cómo se calcula el rendimiento real frente a la inflación?',
+    answer: 'El rendimiento real descuenta el efecto del IPC (inflación anual) sobre tu ganancia neta. Si tu CDT rinde 10% E.A. neto y la inflación es 5,5%, tu poder adquisitivo crece aproximadamente un 4,2% real.',
+  },
+];
+---
+<CalculatorLayout
+  calculatorId="cdts-cuentas-co"
+  affiliateCategory="ahorro"
+  seoTitle="Calculadora de CDTs y Cuentas Rentables en Colombia (2025)"
+  seoDescription="Compara cuánto rinde un CDT vs. una Cuenta de Alto Rendimiento en Colombia descontando retención en la fuente (4% y 7%) e inflación."
+  h1="Calculadora de CDTs y Cuentas Rentables"
+  shortDescription="Simula tu ganancia neta en pesos colombianos comparando tasas Efectivas Anuales (E.A.), retención en la fuente de la DIAN y poder adquisitivo real."
+  canonicalPath="/calculadora-cdts-cuentas-rentables"
+  formulaTitle="Fórmula de rendimiento compuesto en E.A. y retención en la fuente"
+  formulaExplanation="En Colombia las entidades expresan sus tasas en Efectivo Anual (E.A.). Para periodos menores o mayores a 365 días se aplica capitalización exponencial sobre la fracción del año y luego se descuenta la retención en la fuente sobre los rendimientos brutos."
+  formulaExpression="Ganancia Neta = Capital × ((1 + E.A.)^(días/365) − 1) × (1 − %Retefuente)"
+  examples={examples}
+  faqs={faqs}
+>
+  <CdtsCuentasCoCalculator client:load />
+</CalculatorLayout>
