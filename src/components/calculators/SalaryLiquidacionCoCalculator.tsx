@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'preact/hooks';
 import { formatCurrency } from '../../utils/formatters';
 import BreakdownBar from '../charts/BreakdownBar';
 

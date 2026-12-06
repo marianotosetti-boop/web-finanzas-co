@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'preact/hooks';
 
 type Goal = 'ahorro' | 'tarjetas' | 'hipoteca' | 'credito';
 
