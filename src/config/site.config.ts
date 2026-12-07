@@ -33,6 +33,9 @@ export const siteConfig = {
   domain,
   siteUrl: `https://${domain}`,
   contactEmail,
+  defaultTitle: 'FocoFinanciero Colombia | Calculadoras Financieras en COP',
+  defaultDescription:
+    'Simuladores gratuitos para Colombia: CDTs y Cuentas Rentables, Crédito Hipotecario UVR vs. Pesos, Salario Neto y Liquidación, Libre Inversión y Tarjetas.',
   legalEntity,
   adsenseClientId,
   rateAlertWebhookUrl,
