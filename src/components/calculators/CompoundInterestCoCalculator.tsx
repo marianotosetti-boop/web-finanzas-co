@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'preact/hooks';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
 import BreakdownBar from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 export default function CompoundInterestCoCalculator() {
   const [initial, setInitial] = useState(5000000);
@@ -124,6 +125,32 @@ export default function CompoundInterestCoCalculator() {
             { label: 'Intereses generados', value: result.totalInterest, color: '#0D9488' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title={`Crecimiento del capital compuesto a ${years} años`}
+          principalLabel="Total aportado"
+          interestLabel="Interés ganado"
+          principalColor="#334155"
+          interestColor="#0D9488"
+          formatValue={formatCurrency}
+          data={(() => {
+            const mv = Math.pow(1 + eaRate / 100, 1 / 12) - 1;
+            let bal = initial;
+            const yearly: { year: number; principal: number; interest: number }[] = [];
+            for (let y = 1; y <= years; y++) {
+              for (let m = 0; m < 12; m++) {
+                bal = (bal + monthly) * (1 + mv);
+              }
+              const contrib = initial + monthly * 12 * y;
+              yearly.push({ year: y, principal: contrib, interest: Math.max(0, bal - contrib) });
+            }
+            return yearly
+              .filter((_, idx, arr) => arr.length <= 10 || idx % Math.ceil(arr.length / 8) === 0 || idx === arr.length - 1)
+              .map((row) => ({ label: `Año ${row.year}`, principal: row.principal, interest: row.interest }));
+          })()}
         />
       </div>
     </div>

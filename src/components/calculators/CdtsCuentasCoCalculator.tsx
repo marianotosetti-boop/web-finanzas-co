@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'preact/hooks';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 export default function CdtsCuentasCoCalculator() {
   const [amount, setAmount] = useState(10000000);
@@ -218,6 +219,29 @@ export default function CdtsCuentasCoCalculator() {
             { label: 'Cuenta Rentable (neto)', value: result.accNet, color: '#F59E0B' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title={`Proyección de crecimiento neto hasta ${days} días (${result.winner})`}
+          principalLabel="Capital inicial"
+          interestLabel="Ganancia neta"
+          principalColor="#334155"
+          interestColor="#0D9488"
+          formatValue={formatCurrency}
+          data={[1, 2, 3, 4, 5, 6].map((step) => {
+            const d = Math.max(1, Math.round((days * step) / 6));
+            const yr = d / 365;
+            const rate = result.accNet > result.cdtNet ? accountEa : cdtEa;
+            const taxRate = result.accNet > result.cdtNet ? 0.07 : 0.04;
+            const gross = amount * (Math.pow(1 + rate / 100, yr) - 1);
+            return {
+              label: `${d} d`,
+              principal: amount,
+              interest: gross * (1 - taxRate),
+            };
+          })}
         />
       </div>
     </div>

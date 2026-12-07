@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'preact/hooks';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 
 function calcMonthlyPayment(principal: number, eaRate: number, months: number) {
   const mv = Math.pow(1 + eaRate / 100, 1 / 12) - 1;
@@ -208,6 +209,35 @@ export default function MortgageUvrCoCalculator() {
             { label: 'Crédito en UVR (con IPC estimado)', value: result.uvrTotalPaid, color: '#F59E0B' },
           ]}
           formatValue={formatCurrency}
+        />
+      </div>
+
+      <div className="lg:col-span-12">
+        <EvolutionChart
+          title="Evolución anual de saldo pendiente e interés pagado (Crédito en Pesos)"
+          principalLabel="Saldo pendiente"
+          interestLabel="Interés anual"
+          principalColor="#0D9488"
+          interestColor="#D97706"
+          formatValue={formatCurrency}
+          data={(() => {
+            const effEa = isVisSubsidy ? Math.max(4, pesosEa - 3.0) : pesosEa;
+            const mv = Math.pow(1 + effEa / 100, 1 / 12) - 1;
+            let bal = result.principal;
+            const yearly: { year: number; principal: number; interest: number }[] = [];
+            for (let y = 1; y <= years; y++) {
+              let yrInt = 0;
+              for (let m = 0; m < 12; m++) {
+                const i = bal * mv;
+                yrInt += i;
+                bal = Math.max(0, bal - Math.max(0, result.pesosMonthly - i));
+              }
+              yearly.push({ year: y, principal: bal, interest: yrInt });
+            }
+            return yearly
+              .filter((_, idx, arr) => arr.length <= 10 || idx % Math.ceil(arr.length / 8) === 0 || idx === arr.length - 1)
+              .map((row) => ({ label: `Año ${row.year}`, principal: row.principal, interest: row.interest }));
+          })()}
         />
       </div>
     </div>
